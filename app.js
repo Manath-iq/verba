@@ -72,3 +72,15 @@ dialog.onclick = e => {
   const rect = dialog.getBoundingClientRect()
   if (e.target === dialog && (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom)) dialog.close()
 }
+
+// Keep content visible by default, including when motion is disabled.
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const entrance = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue
+      target.classList.add('arrive')
+      entrance.unobserve(target)
+    }
+  })
+  document.querySelectorAll('.chip, .poem div, .collection article').forEach(el => entrance.observe(el))
+}

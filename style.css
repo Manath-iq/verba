@@ -168,3 +168,38 @@ article img,footer img{pointer-events:none}
   .chip{font-size:1.9vw}
   article p{font-size:1.65vw}
 }
+
+/* Entrance and scroll motion use separate transforms from hover and breeze. */
+@keyframes rise {
+  from { opacity: 0; translate: 0 18px }
+}
+@keyframes unfold {
+  from { opacity: .25; rotate: -4deg; scale: .96 }
+}
+@keyframes bouquet {
+  from { rotate: var(--lean, 7deg); translate: 0 24px; scale: .96 }
+}
+@keyframes drift {
+  from { translate: 0 6%; rotate: -4deg }
+  to { translate: 0 -6%; rotate: 4deg }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root { --settle: cubic-bezier(.22, 1, .36, 1) }
+  .intro > * { animation: rise .65s var(--settle) backwards }
+  .intro p { animation-delay: 80ms }
+  .intro .pill { animation-delay: 150ms }
+  .spray { animation: unfold 1.2s var(--settle), breeze 11s ease-in-out infinite alternate }
+  .chip.arrive, .poem div.arrive { animation: rise .65s var(--settle) backwards }
+  .chip.arrive:nth-child(2) { animation-delay: 65ms }
+  .chip.arrive:last-child { animation-delay: 130ms }
+  article:nth-child(even) { --lean: -7deg }
+  article.arrive img { animation: bouquet .9s var(--settle) }
+  dialog[open], nav.open { animation: rise .24s var(--settle) }
+  @supports (animation-timeline: view()) {
+    .poem > img {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+    .poem .right { animation-direction: reverse }
+  }
+}
